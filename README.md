@@ -1,37 +1,52 @@
-# CapCutter
+<div align="center">
 
-**Local-first, offline-capable video editor.** An independent editor inspired by OpenCut and the simplicity of CapCut, designed to keep media and projects on the user's machine.
+# 🎬 CapCutter
 
-> Status: early MVP foundation. The current app supports local video import, preview, a basic timeline, trimming, splitting, project JSON export/import, and local project persistence. Final video rendering, audio mixing, desktop installers, and AI-assisted editing are not implemented yet.
+### A local-first, offline video editor. Your footage never leaves your machine.
 
-## Product principles
+An independent editor inspired by [OpenCut](https://github.com/OpenCut-app/OpenCut) and the simplicity of CapCut. No account, no uploads, no analytics.
 
-- **Local-first:** media is read and stored locally; no account, analytics, or upload service is configured.
-- **Offline target:** the app has no remote API dependency. The editor UI uses system fonts and local assets. The planned desktop package will bundle the runtime and media engine.
-- **Non-destructive editing:** timeline clips reference original media and trim ranges.
-- **Cross-platform:** Windows first for validation, followed by macOS and Linux.
-- **Honest capabilities:** implemented, experimental, and planned features are distinguished.
+[![React](https://img.shields.io/badge/React-TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](src)
+[![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](vite.config.ts)
+[![Tauri](https://img.shields.io/badge/Desktop-Tauri_(planned)-24C8DB?style=for-the-badge&logo=tauri&logoColor=white)](desktop)
+[![Status](https://img.shields.io/badge/status-early_MVP-F59E0B?style=for-the-badge)](#-current-mvp)
 
-## Current MVP
+</div>
 
-- Import local video files.
-- Preview the selected clip.
-- Basic sequential video timeline.
-- Play/pause and playhead navigation.
-- Set clip in/out points and split at the playhead.
-- Remove clips from the timeline.
-- Persist project metadata in localStorage and media blobs in IndexedDB.
-- Export/import a `.capcutter.json` project structure.
+---
 
-## Roadmap
+## Why another video editor?
 
-1. **Editing foundation:** timeline drag-and-drop, undo/redo, audio tracks, thumbnails and waveform.
-2. **Rendering engine:** bundled FFmpeg/native media pipeline, export presets, progress and cancellation.
-3. **Desktop packaging:** Tauri shell and installers for Windows, macOS (Apple Silicon + Intel), and Linux.
-4. **Offline AI tools:** local Whisper transcription, subtitle editor, silence detection, scene segmentation and suggested vertical cuts.
-5. **Creator workflow:** aspect-ratio canvas, captions, titles, transitions, filters, templates and batch export.
+Most "free" editors want your account, your footage in their cloud, or a watermark. CapCutter goes the other way:
 
-## Development
+- 🔒 **Local-first.** Media is read and stored locally. No account, analytics or upload service.
+- ✈️ **Offline target.** No remote API dependency. The UI uses system fonts and local assets.
+- ✂️ **Non-destructive.** Timeline clips reference the original media plus trim ranges.
+- 💻 **Cross-platform.** Windows first, then macOS and Linux.
+- 🧾 **Honest.** Implemented, experimental and planned features are clearly separated (see below).
+
+## ✅ Current MVP
+
+- Import local video files
+- Preview the selected clip
+- Basic sequential video timeline
+- Play/pause and playhead navigation
+- Set clip in/out points and split at the playhead
+- Remove clips from the timeline
+- Persist project metadata in localStorage and media blobs in IndexedDB
+- Export/import a `.capcutter.json` project file
+
+> ⚠️ **The MVP doesn't render a finished MP4 yet.** Final rendering, audio mixing, desktop installers and AI-assisted editing are on the roadmap.
+
+## 🗺️ Roadmap
+
+1. **Editing foundation:** timeline drag-and-drop, undo/redo, audio tracks, thumbnails and waveforms
+2. **Rendering engine:** bundled FFmpeg/native media pipeline, export presets, progress and cancellation
+3. **Desktop packaging:** Tauri shell and installers for Windows, macOS (Apple Silicon + Intel) and Linux
+4. **Offline AI tools:** local Whisper transcription, subtitle editor, silence detection, scene segmentation and suggested vertical cuts
+5. **Creator workflow:** aspect-ratio canvas, captions, titles, transitions, filters, templates and batch export
+
+## 🚀 Development
 
 Requirements: Node.js 20+ and npm 10+.
 
@@ -48,19 +63,30 @@ npm run build
 npm run preview
 ```
 
-## Project structure
+## 🧱 Project structure
 
-- `src/App.tsx` — editor shell and timeline interactions.
-- `src/lib/project.ts` — project and clip data model.
-- `src/lib/storage.ts` — IndexedDB media persistence.
-- `src/styles.css` — editor interface.
+| Path | What's there |
+|---|---|
+| `src/App.tsx` | editor shell and timeline interactions |
+| `src/lib/project.ts` | project and clip data model |
+| `src/lib/storage.ts` | IndexedDB media persistence |
+| `src/styles.css` | editor interface |
+| `desktop/` | Rust/Tauri desktop shell (work in progress) |
 
-## Offline and privacy notes
+## 🔐 Privacy notes
 
-There is no analytics, authentication, remote API, or media upload path in this MVP. Video files are read locally and media blobs are stored in the browser's IndexedDB for the current browser profile. Browser storage can be cleared by the browser or operating system; keep source media backed up.
+There's no analytics, authentication, remote API or media upload path. Video files are read locally and media blobs are stored in your browser profile's IndexedDB. Browsers or the OS can clear that storage, so keep your source media backed up.
 
-**The MVP does not yet render a finished MP4.** Project JSON stores the edit structure, not the actual video files. When opening a project on another browser or computer, source media must be imported again. Native desktop packaging, portable project bundles, and a bundled FFmpeg engine are future milestones.
+Project JSON stores the edit structure, not the video files. When opening a project on another browser or computer, import the source media again. Portable project bundles and a bundled FFmpeg engine are future milestones.
 
-## License
+## 🤝 Contributing
 
-MIT. See [LICENSE](LICENSE).
+This is the best moment to shape the project. Rendering (FFmpeg/WebCodecs), timeline UX and the Tauri shell are all open areas. Check the [issues](https://github.com/zaysauro/open-capcutter/issues) or open one with your idea.
+
+<div align="center">
+
+**Want a private, offline CapCut alternative to exist? ⭐ Star the repo to follow along.**
+
+MIT License
+
+</div>
